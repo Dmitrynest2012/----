@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Survival 0.0.11 — Леон</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud">
+            <div id="kill-counter">Убито: <span id="kills">0</span></div>
+            <div id="wave-display">Волна: <span id="wave">1</span></div>
+            <div id="ammo-display">Резерв: <span id="ammo">20</span></div>
+        </div>
+
+        <!-- Обойма -->
+        <div id="mag-display">
+            <span id="mag">10</span> / <span id="mag-size">10</span>
+        </div>
+
+        <!-- Подсказка E -->
+        <div id="pickup-prompt" class="hidden">
+            <span class="key">E</span> Подобрать
+        </div>
+
+        <!-- Тултип -->
+        <div id="tooltip" class="hidden"></div>
+
+        <!-- Инвентарь -->
+        <div id="inventory" class="hidden">
+            <div class="inv-left">
+                <img id="avatar" src="assets/avatar.png" alt="Леон" onerror="this.style.display='none'">
+                <div class="name">ЛЕОН</div>
+                <div class="health-bar-bg">
+                    <div id="health-fill" class="health-fill"></div>
+                </div>
+                <div id="health-text">100 / 100</div>
+            </div>
+            <div class="inv-right">
+                <div class="slots" id="slots"></div>
+            </div>
+            <div class="inv-close">[E] Закрыть · [R] Использовать / Перезарядить</div>
+        </div>
+
+        <!-- Экран смерти -->
+        <div id="death-screen" class="hidden">
+            <div class="death-inner">
+                <div class="death-title">ВЫ ПОГИБЛИ</div>
+                <div class="death-score">Убито мертвецов: <span id="death-kills">0</span></div>
+                <div class="death-wave">Достигнута волна: <span id="death-wave">1</span></div>
+                <button id="restart-btn">НАЧАТЬ ЗАНОВО</button>
+            </div>
+        </div>
+
+        <!-- Диалог в начале уровня -->
+        <div id="dialogue" class="hidden">
+            <img id="dialogue-avatar" src="assets/avatar.png" alt="Леон" onerror="this.style.background='#333'">
+            <div class="dialogue-body">
+                <div class="dialogue-name">ЛЕОН</div>
+                <div class="dialogue-text" id="dialogue-text"></div>
+            </div>
+        </div>
+
+        <!-- Прицел -->
+        <div id="crosshair"></div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
